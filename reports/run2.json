@@ -1,0 +1,92 @@
+{
+  "agents": [
+    {
+      "name": "Detection",
+      "method": "Alert and health-check rules",
+      "result": "Incident",
+      "detail": "1 impact signals; 0 local errors"
+    },
+    {
+      "name": "Topology",
+      "method": "Bounded breadth-first graph traversal",
+      "result": "Partial",
+      "detail": "2 node reads"
+    },
+    {
+      "name": "Telemetry",
+      "method": "Time-window evidence collection",
+      "result": "Collected",
+      "detail": "1 observations within 600 seconds"
+    },
+    {
+      "name": "Classifier",
+      "method": "Multinomial naive Bayes",
+      "result": "Evaluated",
+      "detail": "0 classified observations"
+    },
+    {
+      "name": "Causal reasoning",
+      "method": "Time-ordered dependency paths",
+      "result": "Ranked",
+      "detail": "0 candidate explanations"
+    },
+    {
+      "name": "Verification",
+      "method": "Competing causes and missing evidence checks",
+      "result": "Low",
+      "detail": "2 evidence gaps"
+    },
+    {
+      "name": "Reporting",
+      "method": "Evidence-linked diagnosis",
+      "result": "Read-only",
+      "detail": "Unresolved"
+    }
+  ],
+  "verdict": "Incident",
+  "severity": "High",
+  "cause": "Unresolved",
+  "confidence": "Low",
+  "observations": [
+    "N0.1"
+  ],
+  "hypotheses": [],
+  "gaps": [
+    "Missing telemetry for N1",
+    "Need time-aligned errors or independent health checks"
+  ],
+  "timeline": [
+    {
+      "id": "N0.1",
+      "node": "N0",
+      "seconds": 0,
+      "kind": "impact",
+      "domain": "Unknown",
+      "source_row": 1
+    }
+  ],
+  "trace": [
+    {
+      "read": "N0",
+      "via": [
+        "N0"
+      ],
+      "dependencies": [
+        "N1"
+      ]
+    },
+    {
+      "read": "N1",
+      "via": [
+        "N0",
+        "N1"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "ROOTX multinomial NB 1.0",
+    "tool_calls": 2,
+    "llm_tokens": 0,
+    "external_services": 0
+  }
+}

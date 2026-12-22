@@ -1,0 +1,497 @@
+{
+  "Healthy probes": {
+    "signal": {
+      "node": "api",
+      "at": 100
+    },
+    "nodes": {
+      "api": {
+        "deps": [],
+        "events": [
+          [
+            97,
+            "healthy",
+            "ok"
+          ],
+          [
+            99,
+            "healthy",
+            "ok"
+          ]
+        ]
+      }
+    }
+  },
+  "Missing logs": {
+    "signal": {
+      "node": "api",
+      "at": 100
+    },
+    "nodes": {
+      "api": {
+        "deps": [
+          "queue"
+        ],
+        "events": [
+          [
+            100,
+            "impact",
+            "late"
+          ]
+        ]
+      }
+    }
+  },
+  "Provider quota": {
+    "signal": {
+      "node": "jobs",
+      "at": 100
+    },
+    "nodes": {
+      "jobs": {
+        "deps": [
+          "partner"
+        ],
+        "events": [
+          [
+            100,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "partner": {
+        "deps": [],
+        "events": [
+          [
+            96,
+            "change",
+            "rate limit quota"
+          ],
+          [
+            99,
+            "error",
+            "HTTP 429 too many requests"
+          ]
+        ]
+      }
+    }
+  },
+  "Competing causes": {
+    "signal": {
+      "node": "api",
+      "at": 100
+    },
+    "nodes": {
+      "api": {
+        "deps": [
+          "db",
+          "worker"
+        ],
+        "events": [
+          [
+            100,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "db": {
+        "deps": [],
+        "events": [
+          [
+            98,
+            "error",
+            "connection refused"
+          ]
+        ]
+      },
+      "worker": {
+        "deps": [],
+        "events": [
+          [
+            99,
+            "error",
+            "out of memory"
+          ]
+        ]
+      }
+    }
+  },
+  "Warehouse access": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "role revoked access denied"
+          ],
+          [
+            440,
+            "error",
+            "permission denied forbidden"
+          ]
+        ]
+      }
+    }
+  },
+  "Worker memory": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "memory capacity exhausted"
+          ],
+          [
+            440,
+            "error",
+            "out of memory oom killed"
+          ]
+        ]
+      }
+    }
+  },
+  "Invalid parcel records": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "duplicate key null values"
+          ],
+          [
+            440,
+            "error",
+            "failed validation invalid record"
+          ]
+        ]
+      }
+    }
+  },
+  "Routing backlog": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "scheduler missed schedule"
+          ],
+          [
+            440,
+            "error",
+            "job stalled queue backlog"
+          ]
+        ]
+      }
+    }
+  },
+  "Regional outage": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "gcp region unavailable"
+          ],
+          [
+            440,
+            "error",
+            "bigquery service unavailable regional disruption"
+          ]
+        ]
+      }
+    }
+  },
+  "Transformation failed": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "sql query syntax"
+          ],
+          [
+            440,
+            "error",
+            "sql syntax error near select"
+          ]
+        ]
+      }
+    }
+  },
+  "Endpoint offline": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "network connection refused"
+          ],
+          [
+            440,
+            "error",
+            "connection refused dns failure"
+          ]
+        ]
+      }
+    }
+  },
+  "Parser exception": {
+    "signal": {
+      "node": "delivery",
+      "at": 600
+    },
+    "nodes": {
+      "delivery": {
+        "deps": [
+          "ingest"
+        ],
+        "events": [
+          [
+            600,
+            "impact",
+            "late"
+          ]
+        ]
+      },
+      "ingest": {
+        "deps": [
+          "source"
+        ],
+        "events": [
+          [
+            560,
+            "error",
+            "downstream delayed"
+          ]
+        ]
+      },
+      "source": {
+        "deps": [],
+        "events": [
+          [
+            280,
+            "change",
+            "runtime exception traceback"
+          ],
+          [
+            440,
+            "error",
+            "typeerror exception traceback"
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "signal": {
+    "node": "jobs",
+    "at": 100
+  },
+  "nodes": {
+    "jobs": {
+      "deps": [
+        "partner"
+      ],
+      "events": [
+        [
+          100,
+          "impact",
+          "late"
+        ]
+      ]
+    },
+    "partner": {
+      "deps": [],
+      "events": [
+        [
+          96,
+          "change",
+          "rate limit quota"
+        ],
+        [
+          99,
+          "error",
+          "HTTP 429 too many requests"
+        ]
+      ]
+    }
+  }
+}

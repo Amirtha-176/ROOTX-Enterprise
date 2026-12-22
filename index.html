@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RootX • Incident investigation</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<aside>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#9d94ff" stroke-width="6" stroke-linecap="round"><path d="M5 6L15 16M21 20L31 30M5 30L15 20M21 16L31 6"/><circle cx="18" cy="18" r="4" stroke="white"/></svg>RootX</div>
+<div class="cap">WORKSPACE</div>
+<nav><button class="on" data-view="overview"><i data-icon="grid"></i>Overview</button><button data-view="cases"><i data-icon="layers"></i>Incidents <small id="count"></small></button><button data-view="evidence"><i data-icon="list"></i>Evidence</button><button data-view="trace"><i data-icon="pulse"></i>Agent trace</button><button data-view="analytics"><i data-icon="pulse"></i>Analytics</button><button data-view="agents"><i data-icon="spark"></i>Agent center</button></nav>
+<div class="cap">TOOLS</div>
+<button id="import"><i data-icon="upload"></i>Import JSON</button><button id="help"><i data-icon="book"></i>Demo guide</button>
+<footer><i data-icon="lock"></i><div>Read-only mode<small>Local investigation</small></div></footer>
+</aside>
+<div class="page">
+<header><div class="crumb"><strong>RootX</strong><span>Workspace</span> <b> / </b> <span id="section">Overview</span></div><div class="tools"><span class="status" id="status">Connecting</span><button id="export"><i data-icon="download"></i>Export report</button></div></header>
+<main>
+<div class="title"><div><h1 id="title">Incident investigation</h1><div id="sub">Loading telemetry…</div></div>
+<div class="tools"><select id="case" aria-label="Incident"></select><button class="primary" id="run"><i data-icon="play"></i>Investigate</button></div></div>
+<div id="notice" role="status"></div><div id="content"></div>
+</main></div>
+<dialog id="modal"><form method="dialog"><button aria-label="Close">×</button></form><div id="dialogBody"></div></dialog>
+</body></html>
