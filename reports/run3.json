@@ -41,6 +41,18 @@
       "method": "Evidence-linked diagnosis",
       "result": "Read-only",
       "detail": "API throttling at N1"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Proposed",
+      "detail": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation."
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "Awaiting human approval",
+      "detail": "No execution capability"
     }
   ],
   "verdict": "Incident",
@@ -116,5 +128,91 @@
     "tool_calls": 2,
     "llm_tokens": 0,
     "external_services": 0
-  }
+  },
+  "review": {
+    "id": "f8e36875-33ac-43e4-97e5-6dec4e777332",
+    "created_utc": "2026-12-25T09:14:31+00:00",
+    "status": "Awaiting human approval",
+    "decision": null,
+    "execution_enabled": false,
+    "changes_applied": false,
+    "rationale": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation.",
+    "evidence_ids": [
+      "N1.1",
+      "N1.2",
+      "N0.1"
+    ],
+    "impact": "Potentially affected path: N1 \u2192 N0. Confirm the actual affected population with the service owner.",
+    "recommendation": "Confirm provider limits and propose a per-client concurrency cap with bounded retries, jitter and respect for Retry-After.",
+    "risk": "Excessive retries can amplify throttling. A cap can add queue delay.",
+    "validation": "Replay a representative burst in staging. Verify the quota is respected, retries are bounded and the backlog drains within the service target.",
+    "rollback": "If backlog or errors increase, stop the trial and return to the last verified client policy. Preserve queued request IDs.",
+    "options": [
+      "Approve proposal",
+      "Reject",
+      "Request more evidence"
+    ],
+    "comparison": [
+      {
+        "name": "Limit concurrency",
+        "role": "Proposed",
+        "risk": "Excessive retries can amplify throttling. A cap can add queue delay.",
+        "check": "Replay a representative burst in staging. Verify the quota is respected, retries are bounded and the backlog drains within the service target."
+      },
+      {
+        "name": "Defer nonessential requests",
+        "role": "Alternative",
+        "risk": "Low-priority shipments could wait longer.",
+        "check": "Check queue retention and service deadlines."
+      },
+      {
+        "name": "Defer and observe",
+        "role": "Hold",
+        "risk": "The current disruption may continue while the owner gathers evidence.",
+        "check": "Confirm impact, retention and escalation deadlines with the owner."
+      }
+    ],
+    "selection": "The proposal targets the recorded api throttling evidence at N1. The alternative needs additional checks. Defer if the proposal cannot meet its validation criteria."
+  },
+  "explanation": {
+    "points": [
+      {
+        "label": "Recognized error",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N1.2"
+        ]
+      },
+      {
+        "label": "Upstream path",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N1.2",
+          "N0.1"
+        ]
+      },
+      {
+        "label": "Matching change",
+        "points": 2,
+        "maximum": 2,
+        "refs": [
+          "N1.1"
+        ]
+      }
+    ],
+    "observed": [
+      "N0",
+      "N1"
+    ],
+    "downstream": {
+      "N1": 0,
+      "N0": 1
+    },
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "runtime_ms": 0.205,
+  "case": "Provider quota",
+  "origin": "current"
 }

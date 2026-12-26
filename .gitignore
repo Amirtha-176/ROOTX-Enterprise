@@ -1,4 +1,37 @@
+# Python
 __pycache__/
-*.pyc
-*.db
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables, credentials, and keys
 .env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Local databases and personal review history
+*.db
+*.sqlite3
+*.sqlite3-*
+.rootx/
+
+# Temporary logs and archives
+*.log
+*.zip
+
+# IDE and agent configuration
+.vscode/
+.idea/
+.github/modernize/
+
+# OS metadata
+.DS_Store
+Thumbs.db

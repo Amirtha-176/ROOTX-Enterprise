@@ -40,7 +40,8 @@ if __name__=='__main__':
         stop=threading.Event()
         ready=threading.Event()
         def produce():
-            with sqlite3.connect(path) as writer:
+            from contextlib import closing
+            with closing(sqlite3.connect(path)) as writer:
                 while not stop.is_set():
                     obj=generate()
                     with writer:

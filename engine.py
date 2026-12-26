@@ -2,6 +2,7 @@
 from collections import Counter, deque
 import math, re, json, sqlite3
 from pathlib import Path
+from advisory import package
 
 # Small hand-authored training corpus. No service names or incident identifiers.
 CORPUS = {
@@ -19,6 +20,12 @@ def words(s):
     return re.findall(r'[a-z0-9]+',s.lower())
 counts={k:Counter(words(' '.join(v))) for k,v in CORPUS.items()}
 vocab=set().union(*counts.values())
+def ambiguous(s):
+    # Conservative English guard for negated and hypothetical observations.
+    # Keep common negative error idioms such as "no such column" intact.
+    s=re.sub(r'\bno such\b','',s.lower())
+    return bool(re.search(r"\b(no|never|without|not|false positive|unconfirmed|hypothetical|simulated|would|might|ruled out|absent|resolved|not detected|not observed|did not occur)\b",s))
+
 def classify(s):
     tokens=set(words(s)) & vocab
     def score(k):
@@ -54,10 +61,13 @@ def investigate(signal, read):
         for i,row in enumerate(data['events']):
             at,kind,msg=row
             if type(at) is not int or not isinstance(msg,str): raise ValueError
-            if kind not in ('error','change','healthy','impact') or not 0<=now-at<=600:
-                continue
+            if kind not in ('error','change','healthy','impact'): raise ValueError
+            if not 0<=now-at<=600: continue
+            unclear=kind in ('change','error','impact') and ambiguous(msg)
+            if unclear and 'Conflicting or hypothetical event text requires confirmation' not in gaps:
+                gaps.append('Conflicting or hypothetical event text requires confirmation')
             events.append(dict(id=f'{label}.{i+1}',node=label,seconds=at-now,
-                               kind=kind,domain=classify(msg),
+                               kind=kind,domain="Unknown" if unclear else classify(msg),
                                source_row=i+1))
         for dep in data['deps']:
             if not isinstance(dep,str): raise ValueError
@@ -104,6 +114,9 @@ def investigate(signal, read):
     if active and candidates:
         best=candidates[0]
         tied=any(x['score']==best['score'] and (x['domain'],x['path'])!=(best['domain'],best['path']) for x in candidates)
+        other_unknown=any(x['domain']=='Unknown' and x['path'][0] not in best['path'] for x in candidates)
+        if other_unknown:
+            gaps.append('An independent upstream error remains unclassified')
         if tied:
             gaps.append('Competing explanations need independent probes')
         elif best['domain']!='Unknown' and not gaps:
@@ -131,7 +144,7 @@ def investigate(signal, read):
                 usage=dict(model='ROOTX multinomial NB 1.0',tool_calls=len(trace),llm_tokens=0,external_services=0))
 
 def snapshot(obj):
-    return investigate(obj['signal'],obj['nodes'].get)
+    return package(investigate(obj['signal'],obj['nodes'].get))
 
 def live(file,demo=False):
     db=sqlite3.connect(Path(file).resolve().as_uri()+'?mode=ro',uri=True)
@@ -153,6 +166,6 @@ def live(file,demo=False):
                 n=int(event['node'][1:])
                 source=fetched[('tracking','import','gateway')[n]]
                 event['detail']=source['events'][event['source_row']-1][2]
-        return result
+        return package(result)
     finally:
         db.close()

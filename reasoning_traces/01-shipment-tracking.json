@@ -1,0 +1,203 @@
+{
+  "case": "Shipment tracking",
+  "observations": [
+    "N0.1"
+  ],
+  "trace": [
+    {
+      "read": "N0",
+      "via": [
+        "N0"
+      ],
+      "dependencies": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "read": "N1",
+      "via": [
+        "N0",
+        "N1"
+      ],
+      "dependencies": []
+    },
+    {
+      "read": "N2",
+      "via": [
+        "N0",
+        "N2"
+      ],
+      "dependencies": []
+    }
+  ],
+  "timeline": [
+    {
+      "id": "N1.1",
+      "node": "N1",
+      "seconds": -245,
+      "kind": "change",
+      "domain": "Schema drift",
+      "source_row": 1,
+      "detail": "Renamed column status to state"
+    },
+    {
+      "id": "N1.2",
+      "node": "N1",
+      "seconds": -240,
+      "kind": "error",
+      "domain": "Schema drift",
+      "source_row": 2,
+      "detail": "Query failed \u00b7 no such column: status"
+    },
+    {
+      "id": "N2.1",
+      "node": "N2",
+      "seconds": -60,
+      "kind": "healthy",
+      "domain": "Unknown",
+      "source_row": 1,
+      "detail": "Gateway check passed"
+    },
+    {
+      "id": "N0.1",
+      "node": "N0",
+      "seconds": 0,
+      "kind": "impact",
+      "domain": "Unknown",
+      "source_row": 1,
+      "detail": "Shipment updates delayed"
+    }
+  ],
+  "hypotheses": [
+    {
+      "domain": "Schema drift",
+      "path": [
+        "N1",
+        "N0"
+      ],
+      "cites": [
+        "N1.1",
+        "N1.2",
+        "N0.1"
+      ],
+      "score": 4
+    }
+  ],
+  "gaps": [],
+  "verdict": "Incident",
+  "severity": "High",
+  "cause": "Schema drift at N1",
+  "confidence": "High",
+  "explanation": {
+    "points": [
+      {
+        "label": "Recognized error",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N1.2"
+        ]
+      },
+      {
+        "label": "Upstream path",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N1.2",
+          "N0.1"
+        ]
+      },
+      {
+        "label": "Matching change",
+        "points": 2,
+        "maximum": 2,
+        "refs": [
+          "N1.1"
+        ]
+      }
+    ],
+    "observed": [
+      "N0",
+      "N1"
+    ],
+    "downstream": {
+      "N1": 0,
+      "N0": 1
+    },
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "agents": [
+    {
+      "name": "Detection",
+      "method": "Alert and health-check rules",
+      "result": "Incident",
+      "detail": "1 impact signals; 0 local errors"
+    },
+    {
+      "name": "Topology",
+      "method": "Bounded breadth-first graph traversal",
+      "result": "Complete",
+      "detail": "3 node reads"
+    },
+    {
+      "name": "Telemetry",
+      "method": "Time-window evidence collection",
+      "result": "Collected",
+      "detail": "4 observations within 600 seconds"
+    },
+    {
+      "name": "Classifier",
+      "method": "Multinomial naive Bayes",
+      "result": "Evaluated",
+      "detail": "2 classified observations"
+    },
+    {
+      "name": "Causal reasoning",
+      "method": "Time-ordered dependency paths",
+      "result": "Ranked",
+      "detail": "1 candidate explanations"
+    },
+    {
+      "name": "Verification",
+      "method": "Competing causes and missing evidence checks",
+      "result": "High",
+      "detail": "0 evidence gaps"
+    },
+    {
+      "name": "Reporting",
+      "method": "Evidence-linked diagnosis",
+      "result": "Read-only",
+      "detail": "Schema drift at N1"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Proposed",
+      "detail": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation."
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "Awaiting human approval",
+      "detail": "No execution capability"
+    }
+  ],
+  "usage": {
+    "model": "ROOTX multinomial NB 1.0",
+    "tool_calls": 3,
+    "llm_tokens": 0,
+    "external_services": 0
+  },
+  "gate": {
+    "id": "e26af7d4-81b2-4b3f-8f50-51b483fa70c0",
+    "status": "Awaiting human approval",
+    "rationale": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation.",
+    "evidence_ids": [
+      "N1.1",
+      "N1.2",
+      "N0.1"
+    ],
+    "execution_enabled": false
+  }
+}

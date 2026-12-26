@@ -1,0 +1,51 @@
+{
+  "signal": {
+    "node": "sync-117",
+    "at": 1000
+  },
+  "nodes": {
+    "sync-117": {
+      "deps": [
+        "in-42",
+        "competitor"
+      ],
+      "events": [
+        [
+          999,
+          "impact",
+          "scan delayed"
+        ]
+      ]
+    },
+    "in-42": {
+      "deps": [],
+      "events": [
+        [
+          580,
+          "change",
+          "renamed column at cutover"
+        ],
+        [
+          900,
+          "error",
+          "destination missing field during parcel sync"
+        ]
+      ]
+    },
+    "competitor": {
+      "deps": [],
+      "events": [
+        [
+          600,
+          "change",
+          "worker out of memory"
+        ],
+        [
+          750,
+          "error",
+          "killed oom"
+        ]
+      ]
+    }
+  }
+}

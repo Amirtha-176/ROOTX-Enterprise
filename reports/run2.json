@@ -41,6 +41,18 @@
       "method": "Evidence-linked diagnosis",
       "result": "Read-only",
       "detail": "Unresolved"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Withheld",
+      "detail": "Missing telemetry for N1 Need time-aligned errors or independent health checks"
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "Evidence required",
+      "detail": "No execution capability"
     }
   ],
   "verdict": "Incident",
@@ -88,5 +100,38 @@
     "tool_calls": 2,
     "llm_tokens": 0,
     "external_services": 0
-  }
+  },
+  "review": {
+    "id": "ed90733a-6509-4267-8ce8-42365506d62a",
+    "created_utc": "2026-12-25T09:14:31+00:00",
+    "status": "Evidence required",
+    "decision": null,
+    "execution_enabled": false,
+    "changes_applied": false,
+    "rationale": "Missing telemetry for N1 Need time-aligned errors or independent health checks",
+    "evidence_ids": [
+      "N0.1"
+    ],
+    "impact": "The alerting service has failure evidence. The extent of impact is unknown.",
+    "recommendation": "Withhold remediation. Request fresh read-only evidence and investigate again.",
+    "risk": "Acting now could disrupt a healthy dependency.",
+    "validation": "Resolve the evidence gaps and verify the change, error and impact in time order.",
+    "rollback": "No change proposed. There is nothing to roll back.",
+    "options": [
+      "Acknowledge",
+      "Request more evidence"
+    ],
+    "comparison": []
+  },
+  "explanation": {
+    "points": [],
+    "observed": [
+      "N0"
+    ],
+    "downstream": {},
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "runtime_ms": 0.069,
+  "case": "Missing logs",
+  "origin": "current"
 }

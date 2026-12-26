@@ -41,6 +41,18 @@
       "method": "Evidence-linked diagnosis",
       "result": "Read-only",
       "detail": "Access control at N2"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Proposed",
+      "detail": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation."
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "Awaiting human approval",
+      "detail": "No execution capability"
     }
   ],
   "verdict": "Incident",
@@ -149,5 +161,95 @@
     "tool_calls": 3,
     "llm_tokens": 0,
     "external_services": 0
-  }
+  },
+  "review": {
+    "id": "2792d8fa-a45c-4d56-9f25-96bfb830744f",
+    "created_utc": "2026-12-25T09:14:31+00:00",
+    "status": "Awaiting human approval",
+    "decision": null,
+    "execution_enabled": false,
+    "changes_applied": false,
+    "rationale": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation.",
+    "evidence_ids": [
+      "N2.1",
+      "N2.2",
+      "N1.1",
+      "N0.1"
+    ],
+    "impact": "Potentially affected path: N2 \u2192 N1 \u2192 N0. Confirm the actual affected population with the service owner.",
+    "recommendation": "Compare the service identity and required resource against the last reviewed access policy. Ask the owner to restore only the verified missing permission.",
+    "risk": "A broad grant can expose unrelated data. A wrong identity can keep the service unavailable.",
+    "validation": "Use a test identity in staging. Require the intended read to succeed and unrelated reads to remain denied.",
+    "rollback": "If an unrelated read succeeds, stop the trial, revert the proposed permission and verify prior policy bindings.",
+    "options": [
+      "Approve proposal",
+      "Reject",
+      "Request more evidence"
+    ],
+    "comparison": [
+      {
+        "name": "Restore one permission",
+        "role": "Proposed",
+        "risk": "A broad grant can expose unrelated data. A wrong identity can keep the service unavailable.",
+        "check": "Use a test identity in staging. Require the intended read to succeed and unrelated reads to remain denied."
+      },
+      {
+        "name": "Use a previously verified service identity",
+        "role": "Alternative",
+        "risk": "The other identity may have wider access.",
+        "check": "Compare resource scopes and audit permissions."
+      },
+      {
+        "name": "Defer and observe",
+        "role": "Hold",
+        "risk": "The current disruption may continue while the owner gathers evidence.",
+        "check": "Confirm impact, retention and escalation deadlines with the owner."
+      }
+    ],
+    "selection": "The proposal targets the recorded access control evidence at N2. The alternative needs additional checks. Defer if the proposal cannot meet its validation criteria."
+  },
+  "explanation": {
+    "points": [
+      {
+        "label": "Recognized error",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N2.2"
+        ]
+      },
+      {
+        "label": "Upstream path",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N2.2",
+          "N1.1",
+          "N0.1"
+        ]
+      },
+      {
+        "label": "Matching change",
+        "points": 2,
+        "maximum": 2,
+        "refs": [
+          "N2.1"
+        ]
+      }
+    ],
+    "observed": [
+      "N0",
+      "N1",
+      "N2"
+    ],
+    "downstream": {
+      "N2": 0,
+      "N1": 1,
+      "N0": 2
+    },
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "runtime_ms": 0.161,
+  "case": "Warehouse access",
+  "origin": "current"
 }

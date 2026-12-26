@@ -1,0 +1,201 @@
+{
+  "case": "Competing causes",
+  "observations": [
+    "N0.1"
+  ],
+  "trace": [
+    {
+      "read": "N0",
+      "via": [
+        "N0"
+      ],
+      "dependencies": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "read": "N1",
+      "via": [
+        "N0",
+        "N1"
+      ],
+      "dependencies": []
+    },
+    {
+      "read": "N2",
+      "via": [
+        "N0",
+        "N2"
+      ],
+      "dependencies": []
+    }
+  ],
+  "timeline": [
+    {
+      "id": "N1.1",
+      "node": "N1",
+      "seconds": -2,
+      "kind": "error",
+      "domain": "Connectivity",
+      "source_row": 1
+    },
+    {
+      "id": "N2.1",
+      "node": "N2",
+      "seconds": -1,
+      "kind": "error",
+      "domain": "Resource exhaustion",
+      "source_row": 1
+    },
+    {
+      "id": "N0.1",
+      "node": "N0",
+      "seconds": 0,
+      "kind": "impact",
+      "domain": "Unknown",
+      "source_row": 1
+    }
+  ],
+  "hypotheses": [
+    {
+      "domain": "Connectivity",
+      "path": [
+        "N1",
+        "N0"
+      ],
+      "cites": [
+        "N1.1",
+        "N0.1"
+      ],
+      "score": 2
+    },
+    {
+      "domain": "Resource exhaustion",
+      "path": [
+        "N2",
+        "N0"
+      ],
+      "cites": [
+        "N2.1",
+        "N0.1"
+      ],
+      "score": 2
+    }
+  ],
+  "gaps": [
+    "Competing explanations need independent probes",
+    "Need a matching change record or independent verification"
+  ],
+  "verdict": "Incident",
+  "severity": "High",
+  "cause": "Unresolved",
+  "confidence": "Low",
+  "explanation": {
+    "points": [
+      {
+        "label": "Recognized error",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N1.1"
+        ]
+      },
+      {
+        "label": "Upstream path",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N1.1",
+          "N0.1"
+        ]
+      },
+      {
+        "label": "Matching change",
+        "points": 0,
+        "maximum": 2,
+        "refs": []
+      }
+    ],
+    "observed": [
+      "N0",
+      "N1",
+      "N2"
+    ],
+    "downstream": {},
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "agents": [
+    {
+      "name": "Detection",
+      "method": "Alert and health-check rules",
+      "result": "Incident",
+      "detail": "1 impact signals; 0 local errors"
+    },
+    {
+      "name": "Topology",
+      "method": "Bounded breadth-first graph traversal",
+      "result": "Complete",
+      "detail": "3 node reads"
+    },
+    {
+      "name": "Telemetry",
+      "method": "Time-window evidence collection",
+      "result": "Collected",
+      "detail": "3 observations within 600 seconds"
+    },
+    {
+      "name": "Classifier",
+      "method": "Multinomial naive Bayes",
+      "result": "Evaluated",
+      "detail": "2 classified observations"
+    },
+    {
+      "name": "Causal reasoning",
+      "method": "Time-ordered dependency paths",
+      "result": "Ranked",
+      "detail": "2 candidate explanations"
+    },
+    {
+      "name": "Verification",
+      "method": "Competing causes and missing evidence checks",
+      "result": "Low",
+      "detail": "2 evidence gaps"
+    },
+    {
+      "name": "Reporting",
+      "method": "Evidence-linked diagnosis",
+      "result": "Read-only",
+      "detail": "Unresolved"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Withheld",
+      "detail": "Competing explanations need independent probes Need a matching change record or independent verification"
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "Evidence required",
+      "detail": "No execution capability"
+    }
+  ],
+  "usage": {
+    "model": "ROOTX multinomial NB 1.0",
+    "tool_calls": 3,
+    "llm_tokens": 0,
+    "external_services": 0
+  },
+  "gate": {
+    "id": "7d1a3ce0-e9ea-40c9-b116-5ccbd6a3119f",
+    "status": "Evidence required",
+    "rationale": "Competing explanations need independent probes Need a matching change record or independent verification",
+    "evidence_ids": [
+      "N1.1",
+      "N2.1",
+      "N0.1"
+    ],
+    "execution_enabled": false
+  }
+}

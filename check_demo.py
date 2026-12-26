@@ -21,3 +21,6 @@ finally:
     else:
         p.send_signal(2)
     p.wait(timeout=5)
+
+from collect import export
+export()

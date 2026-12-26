@@ -41,6 +41,18 @@
       "method": "Evidence-linked diagnosis",
       "result": "Read-only",
       "detail": "Unresolved"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Withheld",
+      "detail": "Two separate healthy observations and no observed errors."
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "No change proposed",
+      "detail": "No execution capability"
     }
   ],
   "verdict": "False alarm",
@@ -85,5 +97,37 @@
     "tool_calls": 1,
     "llm_tokens": 0,
     "external_services": 0
-  }
+  },
+  "review": {
+    "id": "09a116ad-c1d4-42dc-abff-a50779ea1f26",
+    "created_utc": "2026-12-25T09:14:31+00:00",
+    "status": "No change proposed",
+    "decision": null,
+    "execution_enabled": false,
+    "changes_applied": false,
+    "rationale": "Two separate healthy observations and no observed errors.",
+    "evidence_ids": [
+      "N0.1",
+      "N0.2"
+    ],
+    "impact": "No impact confirmed in this window.",
+    "recommendation": "Continue observation without a change.",
+    "risk": "An intermittent failure could be missed.",
+    "validation": "Check a fresh observation window and independent service health before closing.",
+    "rollback": "No change proposed. There is nothing to roll back.",
+    "options": [
+      "Acknowledge",
+      "Request more evidence"
+    ],
+    "comparison": []
+  },
+  "explanation": {
+    "points": [],
+    "observed": [],
+    "downstream": {},
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "runtime_ms": 1.739,
+  "case": "Healthy probes",
+  "origin": "current"
 }

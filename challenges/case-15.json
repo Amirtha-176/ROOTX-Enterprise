@@ -1,0 +1,24 @@
+{
+  "signal": {
+    "node": "sync-117",
+    "at": 1000
+  },
+  "nodes": {
+    "sync-117": {
+      "deps": [
+        "in-42"
+      ],
+      "events": [
+        [
+          999,
+          "error",
+          "permission denied on warehouse feed"
+        ]
+      ]
+    },
+    "in-42": {
+      "deps": [],
+      "events": []
+    }
+  }
+}

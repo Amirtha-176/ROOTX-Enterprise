@@ -1,0 +1,35 @@
+{
+  "signal": {
+    "node": "sync-117",
+    "at": 1000
+  },
+  "nodes": {
+    "sync-117": {
+      "deps": [
+        "in-42"
+      ],
+      "events": [
+        [
+          999,
+          "impact",
+          "scan delayed"
+        ]
+      ]
+    },
+    "in-42": {
+      "deps": [],
+      "events": [
+        [
+          601,
+          "change",
+          "provider quota reduced"
+        ],
+        [
+          940,
+          "error",
+          "429 throttled after dispatch spike"
+        ]
+      ]
+    }
+  }
+}

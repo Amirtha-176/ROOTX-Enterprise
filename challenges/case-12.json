@@ -1,0 +1,37 @@
+{
+  "signal": {
+    "node": "sync-117",
+    "at": 1000
+  },
+  "nodes": {
+    "sync-117": {
+      "deps": [
+        "in-42"
+      ],
+      "events": [
+        [
+          999,
+          "impact",
+          "scan delayed"
+        ]
+      ]
+    },
+    "in-42": {
+      "deps": [
+        "sync-117"
+      ],
+      "events": [
+        [
+          580,
+          "change",
+          "renamed column at cutover"
+        ],
+        [
+          900,
+          "error",
+          "destination missing field during parcel sync"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "signal": {
+    "node": "sync-117",
+    "at": 1000
+  },
+  "nodes": {
+    "sync-117": {
+      "deps": [
+        "in-42"
+      ],
+      "events": [
+        [
+          999,
+          "impact",
+          "scan delayed"
+        ]
+      ]
+    },
+    "in-42": {
+      "deps": [
+        "k0",
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5",
+        "k6",
+        "k7",
+        "k8",
+        "k9",
+        "k10",
+        "k11",
+        "k12",
+        "k13",
+        "k14",
+        "k15",
+        "k16",
+        "k17",
+        "k18",
+        "k19",
+        "k20",
+        "k21",
+        "k22",
+        "k23",
+        "k24",
+        "k25",
+        "k26",
+        "k27",
+        "k28",
+        "k29",
+        "k30",
+        "k31",
+        "k32",
+        "k33",
+        "k34",
+        "k35",
+        "k36",
+        "k37"
+      ],
+      "events": []
+    },
+    "k0": {
+      "deps": [],
+      "events": []
+    },
+    "k1": {
+      "deps": [],
+      "events": []
+    },
+    "k2": {
+      "deps": [],
+      "events": []
+    },
+    "k3": {
+      "deps": [],
+      "events": []
+    },
+    "k4": {
+      "deps": [],
+      "events": []
+    },
+    "k5": {
+      "deps": [],
+      "events": []
+    },
+    "k6": {
+      "deps": [],
+      "events": []
+    },
+    "k7": {
+      "deps": [],
+      "events": []
+    },
+    "k8": {
+      "deps": [],
+      "events": []
+    },
+    "k9": {
+      "deps": [],
+      "events": []
+    },
+    "k10": {
+      "deps": [],
+      "events": []
+    },
+    "k11": {
+      "deps": [],
+      "events": []
+    },
+    "k12": {
+      "deps": [],
+      "events": []
+    },
+    "k13": {
+      "deps": [],
+      "events": []
+    },
+    "k14": {
+      "deps": [],
+      "events": []
+    },
+    "k15": {
+      "deps": [],
+      "events": []
+    },
+    "k16": {
+      "deps": [],
+      "events": []
+    },
+    "k17": {
+      "deps": [],
+      "events": []
+    },
+    "k18": {
+      "deps": [],
+      "events": []
+    },
+    "k19": {
+      "deps": [],
+      "events": []
+    },
+    "k20": {
+      "deps": [],
+      "events": []
+    },
+    "k21": {
+      "deps": [],
+      "events": []
+    },
+    "k22": {
+      "deps": [],
+      "events": []
+    },
+    "k23": {
+      "deps": [],
+      "events": []
+    },
+    "k24": {
+      "deps": [],
+      "events": []
+    },
+    "k25": {
+      "deps": [],
+      "events": []
+    },
+    "k26": {
+      "deps": [],
+      "events": []
+    },
+    "k27": {
+      "deps": [],
+      "events": []
+    },
+    "k28": {
+      "deps": [],
+      "events": []
+    },
+    "k29": {
+      "deps": [],
+      "events": []
+    },
+    "k30": {
+      "deps": [],
+      "events": []
+    },
+    "k31": {
+      "deps": [],
+      "events": []
+    },
+    "k32": {
+      "deps": [],
+      "events": []
+    },
+    "k33": {
+      "deps": [],
+      "events": []
+    },
+    "k34": {
+      "deps": [],
+      "events": []
+    },
+    "k35": {
+      "deps": [],
+      "events": []
+    },
+    "k36": {
+      "deps": [],
+      "events": []
+    },
+    "k37": {
+      "deps": [],
+      "events": []
+    }
+  }
+}

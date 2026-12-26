@@ -1,0 +1,29 @@
+{
+  "signal": {
+    "node": "sync-117",
+    "at": 1000
+  },
+  "nodes": {
+    "sync-117": {
+      "deps": [
+        "in-42"
+      ],
+      "events": [
+        [
+          812,
+          "healthy",
+          "ok"
+        ],
+        [
+          989,
+          "healthy",
+          "ok"
+        ]
+      ]
+    },
+    "in-42": {
+      "deps": [],
+      "events": []
+    }
+  }
+}

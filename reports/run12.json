@@ -41,6 +41,18 @@
       "method": "Evidence-linked diagnosis",
       "result": "Read-only",
       "detail": "Application defect at N2"
+    },
+    {
+      "name": "Remediation planning",
+      "method": "Evidence threshold and domain policy",
+      "result": "Proposed",
+      "detail": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation."
+    },
+    {
+      "name": "Human review",
+      "method": "Terminal review gate",
+      "result": "Awaiting human approval",
+      "detail": "No execution capability"
     }
   ],
   "verdict": "Incident",
@@ -149,5 +161,95 @@
     "tool_calls": 3,
     "llm_tokens": 0,
     "external_services": 0
-  }
+  },
+  "review": {
+    "id": "5a8343fb-639b-4842-8fe7-5b45baa67bbd",
+    "created_utc": "2026-12-25T09:14:31+00:00",
+    "status": "Awaiting human approval",
+    "decision": null,
+    "execution_enabled": false,
+    "changes_applied": false,
+    "rationale": "A matching change preceded a classified error on the upstream path. The downstream timing is consistent with that explanation.",
+    "evidence_ids": [
+      "N2.1",
+      "N2.2",
+      "N1.1",
+      "N0.1"
+    ],
+    "impact": "Potentially affected path: N2 \u2192 N1 \u2192 N0. Confirm the actual affected population with the service owner.",
+    "recommendation": "Reproduce the exception with sanitized inputs. Propose a minimal versioned patch for the failing code path with a regression test.",
+    "risk": "A patch could change behavior for other input formats.",
+    "validation": "Run the reproducer and regression suite in staging. Require correct output and no new exceptions.",
+    "rollback": "If regressions appear, withdraw the candidate release and return to the last verified compatible build.",
+    "options": [
+      "Approve proposal",
+      "Reject",
+      "Request more evidence"
+    ],
+    "comparison": [
+      {
+        "name": "Patch the failing path",
+        "role": "Proposed",
+        "risk": "A patch could change behavior for other input formats.",
+        "check": "Run the reproducer and regression suite in staging. Require correct output and no new exceptions."
+      },
+      {
+        "name": "Return to a compatible release",
+        "role": "Alternative",
+        "risk": "A prior build may conflict with current data.",
+        "check": "Test the prior build against current contracts."
+      },
+      {
+        "name": "Defer and observe",
+        "role": "Hold",
+        "risk": "The current disruption may continue while the owner gathers evidence.",
+        "check": "Confirm impact, retention and escalation deadlines with the owner."
+      }
+    ],
+    "selection": "The proposal targets the recorded application defect evidence at N2. The alternative needs additional checks. Defer if the proposal cannot meet its validation criteria."
+  },
+  "explanation": {
+    "points": [
+      {
+        "label": "Recognized error",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N2.2"
+        ]
+      },
+      {
+        "label": "Upstream path",
+        "points": 1,
+        "maximum": 1,
+        "refs": [
+          "N2.2",
+          "N1.1",
+          "N0.1"
+        ]
+      },
+      {
+        "label": "Matching change",
+        "points": 2,
+        "maximum": 2,
+        "refs": [
+          "N2.1"
+        ]
+      }
+    ],
+    "observed": [
+      "N0",
+      "N1",
+      "N2"
+    ],
+    "downstream": {
+      "N2": 0,
+      "N1": 1,
+      "N0": 2
+    },
+    "scope": "Only inspected dependencies are visible. Reachability alone does not confirm disruption."
+  },
+  "runtime_ms": 0.23,
+  "case": "Parser exception",
+  "origin": "current"
 }
